@@ -1,6 +1,6 @@
 # Python
 __pycache__
-.pyc
+*.pyc
 .venv
 venv
 
@@ -12,8 +12,12 @@ dist
 ms-playwright
 
 # Installer
-.exe
+*.exe
 
 # IDE
 .vscode
 .idea
+
+# Scratch/debug artifacts
+*.log
+files.txt
