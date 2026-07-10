@@ -1,0 +1,19 @@
+# Python
+__pycache__
+.pyc
+.venv
+venv
+
+# Build
+build
+dist
+
+# Playwright
+ms-playwright
+
+# Installer
+.exe
+
+# IDE
+.vscode
+.idea

@@ -1,0 +1,40 @@
+# Selectors & URLs for aisoip.adilet.gov.kz.
+# Edit this file in %APPDATA%\AISOIP-Helper\ to adapt to site markup changes
+# WITHOUT rebuilding the app. "TODO Phase 0" = confirm on a live page.
+
+arrest_search:
+  url: "https://aisoip.adilet.gov.kz/for-citizens/find-arrest"
+  # Vuetify ids (input-v-14) are dynamic, so target by shape:
+  input: "form.v-form input[type='text']"
+  # Confirmed: the button carries only generic Vuetify utility classes
+  # (v-btn--elevated, bg-button, ...) shared across the site, so it's matched
+  # by shape (form + type=submit) rather than class, same as `input` above.
+  # Alternative accepted format: "text=Найти" -> role-based click by button text.
+  submit: "form.v-form button[type='submit']"
+  result_table: "#arests-table"
+  # Table columns (confirmed): «Вид обременения» | «Статус» | «Детали».
+  # A row is an active arrest when its status cell text == "Да".
+  status_yes_text: "Да"
+  # «Детали» download button — matched by role/name (robust vs class churn):
+  details_button_name: "Детали"
+
+doc_check:
+  url: "https://aisoip.adilet.gov.kz/documents/check-document"
+  # Vuetify ids (input-v-34) are dynamic, so target by shape (same as arrest_search):
+  input: "form.v-form input[type='text']"
+  submit: "form.v-form button[type='submit']"
+  # Confirmed: a valid code makes the site immediately START A DOWNLOAD (the
+  # PDF postановление) — there is no on-page "valid" marker, so valid_marker
+  # is intentionally left empty and doc_check.py treats a download event as
+  # BRANCH_DOC_VALID. Only invalid_marker is used to detect the other branch.
+  valid_marker: ""
+  # Vuetify snackbar shown when the code doesn't resolve to a document; it has
+  # no stable CSS class of its own, so matched by text (see doc_check._marker_locator).
+  invalid_marker: "text=Документ не найден"
+
+excel:
+  # Columns matched by HEADER NAME (confirmed from a real «Детали» file).
+  fio_header: "ФИО СИ"
+  phone_header: "Телефон"
+  address_header: "Адрес"
+  ip_header: "Номер ИП"

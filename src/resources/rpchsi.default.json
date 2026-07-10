@@ -1,0 +1,102 @@
+[
+  {
+    "region": "Актау",
+    "call_center": "",
+    "leading_specialist": "8 7292 301204"
+  },
+  {
+    "region": "Актобе",
+    "call_center": "8 747 779 4968",
+    "leading_specialist": "8 705 830 48 41"
+  },
+  {
+    "region": "Алматы",
+    "call_center": "8 747 416 2256",
+    "leading_specialist": "8 708 592 38 60"
+  },
+  {
+    "region": "Астана",
+    "call_center": "8 701 880 71 44",
+    "leading_specialist": "8 7172 32 10 76"
+  },
+  {
+    "region": "Атырау",
+    "call_center": "",
+    "leading_specialist": "8 702 428 43 87"
+  },
+  {
+    "region": "Жезказган",
+    "call_center": "8 705 808 02 72",
+    "leading_specialist": "8 705 334 20 74"
+  },
+  {
+    "region": "Караганда",
+    "call_center": "8 707 578 18 62",
+    "leading_specialist": "8 747 262 72 66"
+  },
+  {
+    "region": "Каскелен",
+    "call_center": "8 747 365 1245",
+    "leading_specialist": "8 747 365 12 45"
+  },
+  {
+    "region": "Кокшетау",
+    "call_center": "",
+    "leading_specialist": "8 707 222 44 36"
+  },
+  {
+    "region": "Костанай",
+    "call_center": "8 747 786 3410",
+    "leading_specialist": "8 747 299 82 73"
+  },
+  {
+    "region": "Кызылорда",
+    "call_center": "",
+    "leading_specialist": "8 776 888 64 13"
+  },
+  {
+    "region": "Павлодар",
+    "call_center": "8 775 488 4359",
+    "leading_specialist": "8 777 974 91 57"
+  },
+  {
+    "region": "Петропавловск",
+    "call_center": "",
+    "leading_specialist": "8 771 486 06 36"
+  },
+  {
+    "region": "Семей",
+    "call_center": "",
+    "leading_specialist": "8 702 811 34 84"
+  },
+  {
+    "region": "Талдыкорган",
+    "call_center": "",
+    "leading_specialist": "8 705 336 77 07"
+  },
+  {
+    "region": "Тараз",
+    "call_center": "8 747 796 6890",
+    "leading_specialist": "8 778 060 50 77"
+  },
+  {
+    "region": "Туркестан",
+    "call_center": "8 777 404 90 90",
+    "leading_specialist": "8 707 410 56 54"
+  },
+  {
+    "region": "Уральск",
+    "call_center": "8 708 024 8930",
+    "leading_specialist": "8 708 024 89 30"
+  },
+  {
+    "region": "Усть-Каменогорск",
+    "call_center": "",
+    "leading_specialist": "8 705 236 21 71"
+  },
+  {
+    "region": "Шымкент",
+    "call_center": "7 708 164 3665",
+    "leading_specialist": "8 701 271 22 55"
+  }
+]

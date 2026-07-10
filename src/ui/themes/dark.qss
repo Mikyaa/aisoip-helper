@@ -1,0 +1,109 @@
+/* AIS OIP: Помощник ТП — dark theme (slate palette).
+   Tokens: surface.base #0F172A / surface.panel #1A2436 / surface.elev #232F45 /
+   text.primary #F1F5F9 / text.secondary #94A3B8 / text.muted #64748B /
+   accent.default #60A5FA / accent.hover #3B82F6 /
+   border.default #334155 / border.strong #475569.
+   No font-size rules here on purpose — Settings' "Масштаб текста" appends a
+   trailing `* { font-size: ... }` rule in themes.py that must stay the most
+   specific font-size declaration, or the scale slider stops working. */
+
+QWidget {
+    background: #0F172A;
+    color: #F1F5F9;
+}
+
+QLineEdit, QTextEdit, QComboBox, QSpinBox, QTreeWidget, QListWidget {
+    background: #1A2436;
+    color: #F1F5F9;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px;
+    selection-background-color: #3B82F6;
+    selection-color: #FFFFFF;
+}
+QLineEdit:focus, QTextEdit:focus, QComboBox:focus, QSpinBox:focus,
+QTreeWidget:focus, QListWidget:focus {
+    border: 1px solid #475569;
+}
+QTreeWidget::item:selected, QListWidget::item:selected {
+    background: #334155;
+    color: #F1F5F9;
+}
+QComboBox QAbstractItemView {
+    background: #232F45;
+    color: #F1F5F9;
+    border: 1px solid #475569;
+    selection-background-color: #334155;
+    selection-color: #F1F5F9;
+    outline: none;
+}
+
+QGroupBox {
+    background: #1A2436;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    margin-top: 14px;
+    padding-top: 10px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+    color: #94A3B8;
+}
+
+QTabWidget::pane {
+    border: 1px solid #334155;
+    border-radius: 10px;
+    top: -1px;
+}
+QTabBar::tab {
+    background: transparent;
+    color: #94A3B8;
+    padding: 8px 14px;
+    border-bottom: 2px solid transparent;
+}
+QTabBar::tab:selected {
+    color: #F1F5F9;
+    border-bottom: 2px solid #60A5FA;
+}
+QTabBar::tab:hover:!selected {
+    color: #F1F5F9;
+}
+
+QLabel { color: #F1F5F9; }
+QLabel#sectionTitle { color: #F1F5F9; font-weight: 600; }
+QCheckBox { color: #F1F5F9; }
+
+QDialog { background: #232F45; }
+
+QMenu {
+    background: #232F45;
+    color: #F1F5F9;
+    border: 1px solid #475569;
+    padding: 4px;
+}
+QMenu::item { padding: 6px 20px; border-radius: 4px; }
+QMenu::item:selected { background: #334155; color: #F1F5F9; }
+QMenu::separator { height: 1px; background: #334155; margin: 4px 8px; }
+
+/* Neutral (default) button — everything except the one primary action per screen. */
+QPushButton {
+    background: #1A2436;
+    color: #F1F5F9;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px 14px;
+}
+QPushButton:hover { background: #232F45; border: 1px solid #475569; }
+QPushButton:disabled { background: #1A2436; color: #64748B; border: 1px solid #334155; }
+
+/* Accent button — opt-in via setProperty("accent", True), the single primary
+   action per screen (e.g. «Сформировать ответ», «Проверить документ»). */
+QPushButton[accent="true"] {
+    background: #60A5FA;
+    color: #FFFFFF;
+    border: none;
+}
+QPushButton[accent="true"]:hover { background: #3B82F6; }
+QPushButton[accent="true"]:disabled { background: #334155; color: #64748B; }

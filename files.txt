@@ -1,0 +1,1 @@
+6151 C:\Users\ДНС\OneDrive\Документы\code\ais oip\aisoip-helper\tests\__pycache__\test_worker_threading.cpython-311.pyc 

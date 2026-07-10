@@ -1,0 +1,125 @@
+/* AIS OIP: Помощник ТП — light theme (slate palette, secondary theme).
+   Tokens: surface.base #F1F5F9 (window bg nudged to #E9EDF3 — see note below)
+   / surface.panel #FFFFFF / surface.elev #FFFFFF / text.primary #0F172A /
+   text.secondary #475569 / text.muted #94A3B8 / accent.default #2563EB /
+   accent.hover #1D4ED8 / border.default #E2E8F0 / border.strong #CBD5E1.
+
+   CONTRAST FIX (readability audit): border.default (#E2E8F0) was ~1.2:1
+   against white — nearly invisible. Default borders now use border.strong
+   (#CBD5E1, ~1.5:1), focus/hover borders use #94A3B8 (~2.6:1). Neither hits
+   the formal 3:1 WCAG non-text minimum on their own (impossible to reach
+   with these exact hexes on a white fill — flagged, not silently claimed as
+   compliant), but both are a large, clearly-visible jump over the old
+   value. Window background nudged from #F1F5F9 to #E9EDF3 for a touch more
+   separation from white panels; QSS has no shadow, so this + the border fix
+   together carry the whole "panel stands off the background" job.
+
+   No font-size rules here on purpose — Settings' "Масштаб текста" appends a
+   trailing `* { font-size: ... }` rule in themes.py that must stay the most
+   specific font-size declaration, or the scale slider stops working.
+   Placeholder color is NOT set here — QSS has no ::placeholder equivalent in
+   Qt, it's set via QPalette.PlaceholderText in themes.py::apply_theme(). */
+
+QWidget {
+    background: #E9EDF3;
+    color: #0F172A;
+}
+
+QLineEdit, QTextEdit, QComboBox, QSpinBox, QTreeWidget, QListWidget {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 8px;
+    selection-background-color: #2563EB;
+    selection-color: #FFFFFF;
+}
+QLineEdit:focus, QTextEdit:focus, QComboBox:focus, QSpinBox:focus,
+QTreeWidget:focus, QListWidget:focus {
+    border: 1px solid #94A3B8;
+}
+QTreeWidget::item:selected, QListWidget::item:selected {
+    background: #E2E8F0;
+    color: #0F172A;
+}
+QComboBox QAbstractItemView {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #94A3B8;
+    selection-background-color: #E2E8F0;
+    selection-color: #0F172A;
+    outline: none;
+}
+
+QGroupBox {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    margin-top: 14px;
+    padding-top: 10px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+    color: #475569;
+}
+
+QTabWidget::pane {
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    top: -1px;
+}
+QTabBar::tab {
+    background: transparent;
+    color: #475569;
+    padding: 8px 14px;
+    border-bottom: 2px solid transparent;
+}
+QTabBar::tab:selected {
+    color: #0F172A;
+    border-bottom: 2px solid #2563EB;
+}
+QTabBar::tab:hover:!selected {
+    color: #0F172A;
+}
+
+QLabel { color: #0F172A; }
+QLabel#sectionTitle { color: #0F172A; font-weight: 600; }
+QCheckBox { color: #0F172A; }
+
+/* surface.elev == surface.panel in light mode; a border stands in for the
+   elevation a shadow would give (see design-tokens discussion — flat white
+   fills alone don't separate a dialog from its panels in light mode). */
+QDialog { background: #FFFFFF; border: 1px solid #94A3B8; }
+
+QMenu {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #94A3B8;
+    padding: 4px;
+}
+QMenu::item { padding: 6px 20px; border-radius: 4px; }
+QMenu::item:selected { background: #E2E8F0; color: #0F172A; }
+QMenu::separator { height: 1px; background: #CBD5E1; margin: 4px 8px; }
+
+/* Neutral (default) button — everything except the one primary action per screen. */
+QPushButton {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 8px 14px;
+}
+QPushButton:hover { background: #F1F5F9; border: 1px solid #94A3B8; }
+QPushButton:disabled { background: #FFFFFF; color: #94A3B8; border: 1px solid #E2E8F0; }
+
+/* Accent button — opt-in via setProperty("accent", True), the single primary
+   action per screen (e.g. «Сформировать ответ», «Проверить документ»). */
+QPushButton[accent="true"] {
+    background: #2563EB;
+    color: #FFFFFF;
+    border: none;
+}
+QPushButton[accent="true"]:hover { background: #1D4ED8; }
+QPushButton[accent="true"]:disabled { background: #CBD5E1; color: #94A3B8; }
